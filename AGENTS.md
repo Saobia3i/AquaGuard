@@ -22,7 +22,7 @@ If two files disagree: `Products.md` wins on behavior, `tokens.css` wins on exac
 | Phase | Scope |
 |---|---|
 | 1 (now) | `frontend/` with MSW mock API + localStorage, deployed |
-| 2 | `backend/`: API, DB, storage, auth, audit log |
+| 2 | `supabase/`: Postgres + PostGIS, Auth, Storage, RLS, audit log |
 | 3 | AI services |
 | 4 | Validation, README, deck, video |
 
@@ -35,7 +35,7 @@ If two files disagree: `Products.md` wins on behavior, `tokens.css` wins on exac
 ├─ docs/            Products.md, design.md, context.md, master report PDF
 ├─ frontend/        Vite + React + TypeScript (Phase 1)
 │  └─ src/          app/ features/ components/ lib/ mocks/ i18n/ styles/
-├─ backend/         Phase 2 (leave empty now)
+├─ supabase/        Phase 2: migrations, RLS, seed, edge functions (leave empty now)
 └─ ai/              Phase 3 (leave empty now)
 ```
 

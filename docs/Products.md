@@ -80,7 +80,7 @@ Density by map grid or cluster, filtered by date, category, priority. A hotspot 
 | Phase | Goal | Status |
 |---|---|---|
 | **1 — Frontend** | Clickable citizen + authority experience on mock data, deployed | **Now** |
-| 2 — Backend | API, database with geospatial support, image storage, auth, roles, audit log, real status flow | Proposed |
+| 2 — Backend (Supabase) | Postgres + PostGIS, Auth with roles (RLS), private image storage, audit log, server-enforced status flow | Proposed |
 | 3 — AI | Image category suggestion with confidence, text keyword baseline, duplicate matching service | Proposed |
 | 4 — Validate and ship | Usability test (5–10 people), model evaluation, README, 7-slide deck, 3-min video | Proposed |
 | Later | Bangla NLP, hotspot statistics, notifications (email/SMS/WhatsApp), municipal integrations | Future work |

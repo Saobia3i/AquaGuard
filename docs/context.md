@@ -67,8 +67,8 @@ aquaguard/
 ├─ README.md            what is real, what is mocked, setup, demo link
 ├─ docs/                Products.md, design.md, context.md, master report PDF
 ├─ frontend/            Vite + React + TypeScript   (Phase 1, now)
-├─ backend/             API, DB, storage, auth      (Phase 2, empty for now)
-├─ ai/                  inference services          (Phase 3, empty for now)
+├─ supabase/            migrations, RLS policies, seed, edge functions (Phase 2, empty for now)
+├─ ai/                  image/text inference service (Phase 3, empty for now)
 ├─ .env.example         placeholder names only, never real secrets
 └─ .gitignore
 ```
@@ -231,3 +231,18 @@ Keep ready for the backend:
 |---|---|---|
 | 2026-11-29 | Build phase by phase, frontend first | Show a working report-to-resolution workflow early |
 | 2026-11-29 | Water-color, tranquil, glass UI with a water-level gauge as the signature element | See `design.md` |
+| 2026-12-05 | Light and dark themes both in Phase 1, soft light-blue palette | Tokens in `tokens.css` |
+| 2026-12-05 | Phase 2 backend = Supabase (Postgres + PostGIS, Auth, Storage, RLS) | Geospatial queries, auth, image storage and role rules in one managed service; fits a solo engineer |
+
+### Phase 2 plan on Supabase (Proposed)
+
+- **Tables:** `profiles` (role), `reports`, `status_events` (insert-only audit log), `priority_overrides`, `categories`, `service_areas`.
+- **PostGIS:** `reports.location geography(Point)`; duplicate candidates via `ST_DWithin` within radius and time window.
+- **Auth + roles:** Supabase Auth; role in `profiles`; Row Level Security so citizens read only their own reports and operators read the queue.
+- **Privacy:** citizen contact details live in `profiles`, never in the public/map view. Expose a view with approximate coordinates and no personal fields.
+- **Status rules on the server:** allowed transitions and required notes enforced in a Postgres function or trigger, not only in the UI. Every change writes a `status_events` row.
+- **Priority score:** same rules as `lib/priority.ts`, run server-side (DB function or Edge Function) so the client can't tamper with it.
+- **Storage:** private bucket, signed URLs, size and type limits, DB stores only the path.
+- **Realtime:** optional, for live queue and citizen status updates.
+- **AI (Phase 3):** model runs as a separate small service (e.g. FastAPI) called from an Edge Function; Supabase stores prediction, confidence, model version.
+- **Phase 1 → 2 swap:** replace the MSW-backed API client with `supabase-js`. Components and query hooks stay unchanged.
