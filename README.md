@@ -15,6 +15,19 @@ Citizen-driven urban drainage reporting and maintenance-prioritization platform 
 | Backend, auth, storage, database | **Proposed** (Phase 2) | Currently mocked via MSW + `localStorage` (`Sample data` pill shown) |
 | AI category classification | **Mocked** (Phase 3) | Deterministic lookup labelled `Mocked` in UI |
 
+## Team
+
+**AUST_Fireflies**
+
+- Saobia Islam
+- Quazi Zarin SUbah
+- Prionty Saha
+- Nishat Tasnim
+
+## AI Credits
+
+We acknowledge the AI tools used in the development of this project: **Gemini**, **Claude**, **ChatGPT**, and **GitHub Copilot**.
+
 ## Local development
 
 ```bash
@@ -41,4 +54,3 @@ npm run build
    - `VITE_USE_MOCK_API=true`
    - `VITE_APP_PHASE=1`
    - `VITE_APP_ENV=production`
-
