@@ -1,0 +1,202 @@
+{
+  "app": {
+    "name": "AquaGuard",
+    "tagline": "Report drainage issues, track action",
+    "sampleData": "Sample data",
+    "sampleDataTitle": "Prototype with seeded Dhaka sample reports",
+    "prototype": "Prototype",
+    "mocked": "Mocked",
+    "proposed": "Proposed",
+    "switchToCitizen": "Citizen view",
+    "switchToAuthority": "Authority view",
+    "roleLabel": "Demo role",
+    "roles": {
+      "citizen": "Citizen",
+      "operator": "Operator",
+      "admin": "Admin"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "en": "EN",
+      "bn": "বাং"
+    },
+    "nav": {
+      "home": "Map",
+      "report": "Report a problem",
+      "myReports": "My reports",
+      "queue": "Queue",
+      "hotspots": "Hotspots",
+      "listView": "List view",
+      "mapView": "Map view"
+    },
+    "resetDemo": "Reset sample data"
+  },
+  "categories": {
+    "clogged_drain": "Clogged drain",
+    "standing_water": "Standing water",
+    "waste_near_drain": "Waste near drain",
+    "other": "Other drainage issue",
+    "clear": "No visible issue"
+  },
+  "statuses": {
+    "submitted": "Submitted",
+    "under_review": "Under review",
+    "verified": "Verified",
+    "assigned": "Assigned",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "rejected": "Rejected",
+    "duplicate": "Duplicate"
+  },
+  "priority": {
+    "label": "Priority score",
+    "bands": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "factorsTitle": "Score breakdown",
+    "factors": {
+      "severity": "Reported impact",
+      "recurrence": "Repeat reports",
+      "exposure": "Critical access",
+      "category": "Issue category",
+      "evidence": "Evidence quality"
+    },
+    "override": "Change priority",
+    "overrideReasonLabel": "Reason for changing priority",
+    "overrideReasonPlaceholder": "Explain why this report needs a different priority band",
+    "overrideSave": "Save priority change",
+    "overriddenBadge": "Adjusted by staff",
+    "cancel": "Cancel"
+  },
+  "citizen": {
+    "nearYou": "Near you",
+    "openCount_one": "{{count}} open",
+    "openCount_other": "{{count}} open",
+    "reportButton": "Report a problem",
+    "tapPinHint": "Tap a drop on the map or open the list below.",
+    "noNearby": "No sample reports in this area yet. Tap Report a problem to add one.",
+    "myReportsTitle": "My reports",
+    "myReportsEmpty": "You haven't reported anything yet. Spot a blocked drain or standing water? Report it.",
+    "viewDetails": "View updates",
+    "partialPhoto": "No photo attached",
+    "partialLocation": "Approximate location (±{{meters}} m)",
+    "resolvedNote": "Resolved by city staff on {{date}}. Here's what they noted."
+  },
+  "reportFlow": {
+    "title": "Report a problem",
+    "stepPhoto": "Photo",
+    "stepLocation": "Location",
+    "stepDetails": "Details",
+    "stepReview": "Review",
+    "continue": "Continue",
+    "back": "Back",
+    "sendReport": "Send report",
+    "sending": "Sending...",
+    "draftRestored": "Saved draft restored.",
+    "discardDraft": "Start fresh",
+    "photo": {
+      "heading": "Add a photo of the drain or water",
+      "hint": "We compress photos on your phone to save mobile data.",
+      "choose": "Choose or take a photo",
+      "change": "Change photo",
+      "skip": "Continue without photo",
+      "compressing": "Compressing photo...",
+      "tooBig": "That photo is over 8 MB. Try a smaller one or take a new photo.",
+      "invalidType": "Use a JPEG, PNG, or WebP photo.",
+      "compressedNote": "Compressed on device for faster upload."
+    },
+    "location": {
+      "heading": "Where is the problem?",
+      "permissionReason": "We use your location to place the pin accurately. You can always move it manually.",
+      "useGps": "Use my current location",
+      "locating": "Finding your location...",
+      "gpsSuccess": "Pin placed from GPS (±{{meters}} m). Drag to adjust.",
+      "gpsDenied": "We couldn't find your location. Drop a pin on the map instead.",
+      "manualHint": "Tap or drag the drop pin on the map to mark the spot.",
+      "pinPlaced": "Pin placed here",
+      "areaLabel": "Area name (optional)",
+      "areaPlaceholder": "e.g. Mirpur 10, Road 4",
+      "required": "Place a pin on the map before continuing."
+    },
+    "details": {
+      "heading": "What did you see?",
+      "categoryLabel": "Issue type",
+      "descriptionLabel": "Short description",
+      "descriptionPlaceholder": "Describe what is blocked or where water is collecting (e.g. knee-deep water near the school gate).",
+      "descriptionError": "Add at least 10 characters so staff know what to look for.",
+      "categoryError": "Choose an issue type."
+    },
+    "review": {
+      "heading": "Check before sending",
+      "photoLabel": "Photo",
+      "locationLabel": "Location",
+      "categoryLabel": "Issue type",
+      "descriptionLabel": "Description",
+      "privacyNote": "Your name and phone are never shown on the public map."
+    },
+    "sent": {
+      "heading": "Report sent. We'll show updates here.",
+      "subtitle": "Authority staff can now see your report in their queue.",
+      "trackButton": "Track in My reports",
+      "backToMap": "Back to map"
+    }
+  },
+  "authority": {
+    "queueTitle": "Authority queue",
+    "searchPlaceholder": "Search description or area...",
+    "filters": {
+      "allStatuses": "All statuses",
+      "allCategories": "All categories",
+      "allPriorities": "All priorities",
+      "dateAll": "All dates",
+      "date24h": "Last 24 hours",
+      "date72h": "Last 3 days",
+      "date7d": "Last 7 days"
+    },
+    "emptyQueue": "No reports match these filters. Clear a filter to see all reports.",
+    "clearFilters": "Clear filters",
+    "selectReport": "Select a report from the queue or map to inspect evidence and take action.",
+    "evidenceTitle": "Evidence",
+    "aiTitle": "AI category suggestion",
+    "aiConfidence": "Confidence: {{percent}}%",
+    "aiLowConfidence": "Not sure about this one. Please check the category.",
+    "aiCorrectButton": "Not right? Correct it",
+    "aiCorrected": "Category updated",
+    "duplicateTitle": "Possible duplicate",
+    "duplicateSummary_one": "{{count}} report within 75 m in the last 3 days.",
+    "duplicateSummary_other": "{{count}} reports within 75 m in the last 3 days.",
+    "duplicateInspect": "Inspect match",
+    "duplicateMerge": "Merge as duplicate",
+    "duplicateKeepSeparate": "Keep separate",
+    "duplicateNotePlaceholder": "Explain why this is a duplicate of #{{id}}",
+    "actionsTitle": "Actions",
+    "moveStatusTo": "Move to {{status}}",
+    "actionNoteLabel": "Note for citizen & audit log",
+    "actionNoteRequired": "A short note is required for resolved, rejected, or duplicate.",
+    "actionNotePlaceholder": "Describe what was inspected, cleared, or why it was closed",
+    "confirmAction": "Confirm {{status}}",
+    "timelineTitle": "Status timeline",
+    "hotspotsTitle": "Report hotspots",
+    "hotspotsCaveat": "Hotspots show where reports were submitted, not guaranteed drainage failure zones. Areas with more app users naturally show more reports.",
+    "hotspotsCount": "{{count}} reports in cluster"
+  },
+  "states": {
+    "loading": "Loading reports...",
+    "errorTitle": "Couldn't load reports",
+    "errorFix": "Check your connection or reset the demo data, then try again.",
+    "retry": "Try again"
+  },
+  "errors": {
+    "roleNotAllowed": "Switch to Operator or Admin role to update status.",
+    "invalidStatusTransition": "That status step isn't available from the current state.",
+    "noteRequired": "Add a short note (at least 3 characters) before saving."
+  }
+}
+

@@ -1,0 +1,231 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    color: var(--ink);
+    background-color: var(--bg-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3,
+  :lang(bn) h4 {
+    letter-spacing: 0;
+  }
+
+  input, textarea, select {
+    font-size: var(--text-base);
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+
+  button {
+    font-family: var(--font-body);
+  }
+}
+
+/* ---------- Watercolor wash backdrop ---------- */
+.watercolor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-base);
+}
+
+.watercolor-wash {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--wash-opacity);
+  will-change: transform;
+}
+
+.watercolor-wash-1 {
+  width: 65vw;
+  height: 65vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -18%;
+  left: -12%;
+  background: var(--bg-wash-1);
+  animation: wash-drift-1 68s var(--ease-water) infinite alternate;
+}
+
+.watercolor-wash-2 {
+  width: 55vw;
+  height: 55vw;
+  max-width: 680px;
+  max-height: 680px;
+  bottom: -15%;
+  right: -10%;
+  background: var(--bg-wash-2);
+  animation: wash-drift-2 76s var(--ease-water) infinite alternate;
+}
+
+.watercolor-wash-3 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 580px;
+  max-height: 580px;
+  top: 28%;
+  right: 18%;
+  background: var(--bg-wash-3);
+  animation: wash-drift-3 84s var(--ease-water) infinite alternate;
+}
+
+/* Paper-grain noise overlay (2.5% opacity) */
+.watercolor-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes wash-drift-1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+}
+
+@keyframes wash-drift-2 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-4vw, -3vh, 0) scale(1.05); }
+}
+
+@keyframes wash-drift-3 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(3vw, -4vh, 0) scale(0.96); }
+}
+
+/* Specular corner sweep on glass-2 and glass-3 (static, no shimmer loop) */
+.glass-2, .glass-3 {
+  position: relative;
+}
+
+.glass-2::before, .glass-3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 42%
+  );
+}
+
+/* Liquid refraction for the two signature elements (dock & report droplet) */
+@supports (backdrop-filter: url(#liquid)) {
+  .liquid-refract {
+    backdrop-filter: blur(var(--glass-blur-3)) saturate(var(--glass-saturate)) url(#liquid);
+  }
+}
+
+/* Droplet shape */
+.droplet-shape {
+  border-radius: var(--radius-drop);
+  transform: rotate(-45deg);
+}
+
+.droplet-shape > * {
+  transform: rotate(45deg);
+}
+
+/* Idle float for Report droplet button only */
+@keyframes droplet-float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-2px); }
+}
+
+.droplet-float {
+  animation: droplet-float 5s var(--ease-water) infinite;
+}
+
+/* Water surface wave for gauge on load only (6s then still) */
+@keyframes gauge-wave {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gauge-wave-once {
+  animation: gauge-wave var(--dur-settle) var(--ease-water) 1 forwards;
+}
+
+/* Submit ripple */
+@keyframes submit-ripple {
+  0%   { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.submit-ripple {
+  animation: submit-ripple var(--dur-ripple) var(--ease-water) forwards;
+}
+
+/* Tabular numbers for scores and timestamps */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solid-ish inputs for readability over glass */
+.input-solid {
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  transition: border-color var(--dur-micro) var(--ease-water);
+}
+
+.input-solid:focus {
+  outline: none;
+  border-color: var(--lagoon);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lagoon) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watercolor-wash-1,
+  .watercolor-wash-2,
+  .watercolor-wash-3,
+  .droplet-float,
+  .gauge-wave-once,
+  .submit-ripple {
+    animation: none !important;
+  }
+}
+
+/* MapLibre attribution compact styling */
+.maplibregl-ctrl-attrib {
+  font-size: 11px !important;
+  background: var(--glass-2-fill) !important;
+  color: var(--ink-soft) !important;
+  backdrop-filter: blur(8px);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--lagoon) !important;
+}
+
