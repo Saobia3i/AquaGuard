@@ -5,6 +5,27 @@ import type { PriorityBand, Report, ReportLocation } from '../../lib/types';
 
 const OPENFREEMAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
+const OSM_FALLBACK_STYLE: maplibregl.StyleSpecification = {
+  version: 8,
+  sources: {
+    osm: {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '© OpenStreetMap contributors',
+    },
+  },
+  layers: [
+    {
+      id: 'osm-tiles',
+      type: 'raster',
+      source: 'osm',
+      minzoom: 0,
+      maxzoom: 19,
+    },
+  ],
+};
+
 const BAND_HEX: Record<PriorityBand, string> = {
   low: '#3F8F7B',
   medium: '#C9923A',
@@ -63,8 +84,13 @@ export function MapView({
       setMapReady(true);
     });
 
-    // If external tile server is unreachable (e.g. offline/restricted), still allow interaction
+    // If external vector style fails (e.g. network/CSP), fall back to OSM raster tiles
+    let fellBack = false;
     map.on('error', () => {
+      if (!fellBack) {
+        fellBack = true;
+        map.setStyle(OSM_FALLBACK_STYLE);
+      }
       setMapReady(true);
     });
 
@@ -249,7 +275,7 @@ export function MapView({
 
   return (
     <div className={`relative overflow-hidden bg-[var(--bg-wash-1)] ${className}`}>
-      <div ref={containerRef} className="h-full w-full" />
+      <div ref={containerRef} className="absolute inset-0 h-full w-full" />
     </div>
   );
 }

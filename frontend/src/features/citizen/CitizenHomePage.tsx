@@ -83,12 +83,12 @@ export function CitizenHomePage() {
       {!isLoading && !isError && (
         <div className="relative flex-1 min-h-[68dvh] flex flex-col gap-3">
           {viewMode === 'map' ? (
-            <div className="relative flex-1 min-h-[66dvh] overflow-hidden rounded-[var(--radius-sheet)] border border-[var(--line)]">
+            <div className="relative h-[70dvh] min-h-[460px] overflow-hidden rounded-[var(--radius-sheet)] border border-[var(--line)]">
               <MapView
                 reports={openReports}
                 selectedId={selectedReport?.id}
                 onSelectReport={handleSelectReport}
-                className="h-full min-h-[66dvh] w-full"
+                className="h-full w-full"
               />
 
               {/* Glass-2 bottom sheet */}

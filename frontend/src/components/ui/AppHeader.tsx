@@ -56,10 +56,10 @@ export function AppHeader() {
               className="h-9 w-9 rounded-[10px] object-contain bg-[var(--foam)] p-0.5 border border-[var(--line)]"
             />
             <div className="leading-tight">
-              <span className="font-[var(--font-display)] text-base font-semibold text-[var(--ink)]">
+              <span className="font-heading text-base font-semibold text-ink">
                 {t('app.name')}
               </span>
-              <span className="hidden md:block text-xs text-[var(--ink-soft)]">
+              <span className="hidden md:block text-xs text-ink-soft">
                 {t('app.tagline')}
               </span>
             </div>
