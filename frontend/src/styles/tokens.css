@@ -1,0 +1,234 @@
+/* ==========================================================================
+   AquaGuard design tokens
+   Location: frontend/src/styles/tokens.css
+   Source of truth for color, glass, shape, type, motion. See docs/design.md.
+
+   Theming:
+   - Follows the system by default (color-scheme: light dark).
+   - Manual override: <html data-theme="light"> or <html data-theme="dark">.
+   - Colors use light-dark(<light>, <dark>), so each token is declared once.
+     Needs Chrome 123+, Safari 17.5+, Firefox 120+.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+:root {
+  /* ---------- Surfaces: soft watercolor washes ---------- */
+  --bg-base:    light-dark(#EAF3FB, #0B1A26);   /* page background */
+  --bg-wash-1:  light-dark(#BFDDF5, #123A56);   /* sky blue wash */
+  --bg-wash-2:  light-dark(#CFEBE8, #0F3B3F);   /* seafoam wash */
+  --bg-wash-3:  light-dark(#D9E2F7, #1B2A55);   /* periwinkle wash */
+  --wash-opacity: light-dark(0.55, 0.45);
+  --foam:       light-dark(#F8FBFE, #162B3B);   /* highest solid surface */
+  --surface-solid: light-dark(rgba(255,255,255,.86), rgba(22,43,59,.88)); /* inputs, text areas */
+
+  /* ---------- Text ---------- */
+  --ink:        light-dark(#12334A, #E4F0F8);   /* primary text, icons */
+  --ink-soft:   light-dark(#476579, #9DB6C6);   /* secondary text */
+  --ink-faint:  light-dark(#6B8798, #7592A4);   /* hints, placeholders (not for essential info) */
+
+  /* ---------- Brand / action ---------- */
+  --lagoon:         light-dark(#2A77AB, #6DB6E6);  /* primary action, links, focus */
+  --lagoon-hover:   light-dark(#226A9B, #8CC7EE);
+  --lagoon-press:   light-dark(#1B5B87, #A5D3F2);
+  --on-lagoon:      light-dark(#FFFFFF, #06202F);  /* text on lagoon fill */
+  --shallows:       light-dark(#9CCBEA, #3E86B3);  /* highlights, selected, map water */
+  --shallows-soft:  light-dark(rgba(156,203,234,.35), rgba(62,134,179,.30));
+  --focus-ring:     var(--lagoon);
+
+  /* ---------- Lines ---------- */
+  --line:        light-dark(rgba(18,51,74,.12), rgba(228,240,248,.14));
+  --line-strong: light-dark(rgba(18,51,74,.24), rgba(228,240,248,.28));
+
+  /* ---------- Semantic: priority and status ----------
+     Never rely on color alone: always pair with a text label and an icon shape. */
+  --low:           light-dark(#3F8F7B, #6CCBB0);
+  --low-bg:        light-dark(rgba(63,143,123,.14), rgba(108,203,176,.16));
+  --low-text:      light-dark(#25695A, #A6E6D2);
+
+  --medium:        light-dark(#C9923A, #E5B964);
+  --medium-bg:     light-dark(rgba(201,146,58,.16), rgba(229,185,100,.16));
+  --medium-text:   light-dark(#7A5412, #F2D391);
+
+  --high:          light-dark(#C4533F, #F08C78);
+  --high-bg:       light-dark(rgba(196,83,63,.13), rgba(240,140,120,.16));
+  --high-text:     light-dark(#8F3322, #F8B7A8);
+
+  --assigned:      light-dark(#4E73BE, #8FAEF0);
+  --assigned-bg:   light-dark(rgba(78,115,190,.14), rgba(143,174,240,.16));
+  --assigned-text: light-dark(#2F4E91, #BCD0F7);
+
+  /* Status aliases */
+  --status-submitted:    var(--ink-soft);
+  --status-under-review: var(--medium);
+  --status-verified:     var(--lagoon);
+  --status-assigned:     var(--assigned);
+  --status-in-progress:  var(--assigned);
+  --status-resolved:     var(--low);
+  --status-rejected:     var(--high);
+  --status-duplicate:    var(--ink-soft);
+
+  /* ---------- Glass (3 elevations only) ---------- */
+  --glass-1-fill: light-dark(rgba(255,255,255,.55), rgba(24,50,70,.50));
+  --glass-2-fill: light-dark(rgba(255,255,255,.68), rgba(22,45,63,.64));
+  --glass-3-fill: light-dark(rgba(248,251,254,.82), rgba(18,38,54,.80));
+
+  --glass-1-border: light-dark(rgba(255,255,255,.70), rgba(255,255,255,.10));
+  --glass-2-border: light-dark(rgba(255,255,255,.80), rgba(255,255,255,.14));
+  --glass-3-border: light-dark(rgba(255,255,255,.90), rgba(255,255,255,.18));
+
+  --glass-blur-1: 16px;
+  --glass-blur-2: 24px;
+  --glass-blur-3: 32px;
+  --glass-saturate: 1.15;
+
+  --glass-highlight: light-dark(rgba(255,255,255,.90), rgba(255,255,255,.14)); /* inner top edge */
+  --glass-edge:      light-dark(rgba(42,119,171,.10), rgba(0,0,0,.30));        /* inner bottom edge */
+
+  /* Shadows are tinted, never neutral grey */
+  --shadow-tint: light-dark(rgba(18,51,74,.10), rgba(0,0,0,.40));
+  --shadow-1: 0 6px 24px  color-mix(in srgb, var(--shadow-tint) 80%, transparent);
+  --shadow-2: 0 12px 40px var(--shadow-tint);
+  --shadow-3: 0 20px 60px color-mix(in srgb, var(--shadow-tint) 140%, transparent);
+
+  /* ---------- Shape: radius follows hierarchy ---------- */
+  --radius-sheet:  28px;   /* sheets, large panels */
+  --radius-card:   18px;   /* cards, inputs */
+  --radius-ctrl:   12px;   /* buttons, chips */
+  --radius-pill:   999px;  /* status and priority pills */
+  --radius-drop:   50% 50% 50% 14%;  /* droplet button and map pins */
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---------- Typography ----------
+     Latin font first, Bangla font second: the browser picks Bangla glyphs
+     from Anek Bangla automatically, so mixed lines look like one voice. */
+  --font-display: "Bricolage Grotesque Variable", "Anek Bangla Variable", system-ui, sans-serif;
+  --font-body:    "Figtree Variable", "Anek Bangla Variable", system-ui, sans-serif;
+
+  --text-xs:  0.75rem;    /* 12 */
+  --text-sm:  0.875rem;   /* 14 */
+  --text-base: 1rem;      /* 16, never smaller for mobile inputs */
+  --text-lg:  1.125rem;   /* 18 */
+  --text-xl:  1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;    /* 28 */
+  --text-3xl: 2.5rem;     /* 40 */
+
+  --leading-body: 1.5;
+  --leading-tight: 1.2;
+  --measure: 70ch;        /* max line length */
+
+  /* ---------- Motion ---------- */
+  --ease-water: cubic-bezier(.2, .7, .2, 1);
+  --dur-micro:    150ms;
+  --dur-standard: 250ms;
+  --dur-ripple:   450ms;
+  --dur-settle:   6000ms;   /* one-time gauge/wash settle on load */
+
+  /* ---------- Layers ---------- */
+  --z-map: 0;
+  --z-panel: 10;
+  --z-dock: 20;
+  --z-sheet: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}
+
+/* Bangla needs more vertical room (matras, ref, juktakkhor). Never change letter-spacing. */
+:lang(bn) {
+  --leading-body: 1.7;
+  --leading-tight: 1.35;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   Accessibility and fallbacks
+   ========================================================================== */
+
+/* Reduced motion: state changes still happen, movement doesn't. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-standard: 0ms;
+    --dur-ripple: 0ms;
+    --dur-settle: 0ms;
+  }
+}
+
+/* Reduced transparency: glass becomes near-solid. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-1-fill: light-dark(rgba(248,251,254,.94), rgba(22,43,59,.95));
+    --glass-2-fill: light-dark(rgba(248,251,254,.96), rgba(22,43,59,.96));
+    --glass-3-fill: light-dark(rgba(248,251,254,.98), rgba(22,43,59,.98));
+    --glass-blur-1: 0px;
+    --glass-blur-2: 0px;
+    --glass-blur-3: 0px;
+  }
+}
+
+/* No backdrop-filter support: same fallback as above. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-1-fill: light-dark(rgba(248,251,254,.94), rgba(22,43,59,.95));
+    --glass-2-fill: light-dark(rgba(248,251,254,.96), rgba(22,43,59,.96));
+    --glass-3-fill: light-dark(rgba(248,251,254,.98), rgba(22,43,59,.98));
+  }
+}
+
+/* ==========================================================================
+   Glass primitives (use these, never raw backdrop-filter in feature code)
+   ========================================================================== */
+.glass-1, .glass-2, .glass-3 {
+  -webkit-backdrop-filter: blur(var(--_blur)) saturate(var(--glass-saturate));
+          backdrop-filter: blur(var(--_blur)) saturate(var(--glass-saturate));
+  background: var(--_fill);
+  border: 1px solid var(--_border);
+  box-shadow: var(--_shadow),
+              inset 0 1px 0 var(--glass-highlight),
+              inset 0 -1px 0 var(--glass-edge);
+}
+.glass-1 { --_blur: var(--glass-blur-1); --_fill: var(--glass-1-fill); --_border: var(--glass-1-border); --_shadow: var(--shadow-1); }
+.glass-2 { --_blur: var(--glass-blur-2); --_fill: var(--glass-2-fill); --_border: var(--glass-2-border); --_shadow: var(--shadow-2); }
+.glass-3 { --_blur: var(--glass-blur-3); --_fill: var(--glass-3-fill); --_border: var(--glass-3-border); --_shadow: var(--shadow-3); }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Tailwind v4 mapping (ignored by browsers if you don't use Tailwind)
+   Import this file from index.css AFTER: @import "tailwindcss";
+   ========================================================================== */
+@theme inline {
+  --color-base: var(--bg-base);
+  --color-foam: var(--foam);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-lagoon: var(--lagoon);
+  --color-shallows: var(--shallows);
+  --color-low: var(--low);
+  --color-medium: var(--medium);
+  --color-high: var(--high);
+  --color-assigned: var(--assigned);
+  /* Tailwind names differ from the raw tokens on purpose (a name can't alias itself):
+     font-heading, font-sans, rounded-panel, rounded-field, rounded-control */
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+  --radius-panel: var(--radius-sheet);
+  --radius-field: var(--radius-card);
+  --radius-control: var(--radius-ctrl);
+}
